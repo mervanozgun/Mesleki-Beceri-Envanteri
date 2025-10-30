@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesleki Beceri ve Yeterlilik Değerlendirme Envanteri</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: containerSlideIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+        
+        @keyframes containerSlideIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 17px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .student-info {
+            background: #f8f9fa;
+            padding: 30px;
+            border-bottom: 1px solid #e9ecef;
+            animation: fadeIn 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .student-info h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .info-group {
+            margin-bottom: 20px;
+        }
+        
+        .info-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 15px;
+        }
+        
+        .info-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .info-group input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.15);
+            outline: none;
+            transform: translateY(-2px);
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            padding: 25px 30px;
+            border-bottom: 1px solid #e9ecef;
+            animation: fadeIn 0.8s ease 0.5s forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+        }
+        
+        .instructions ul {
+            padding-left: 24px;
+            margin: 15px 0;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #495057;
+        }
+        
+        .progress-container {
+            padding: 0 30px;
+            animation: fadeIn 0.8s ease 0.7s forwards;
+            opacity: 0;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #ecf0f1;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255, 255, 255, 0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            background-size: 20px 20px;
+            animation: moveStripes 1s linear infinite;
+        }
+        
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 0; }
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 15px;
+            color: #7f8c8d;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        
+        .question-container {
+            padding: 30px;
+            animation: fadeIn 0.8s ease 0.9s forwards;
+            opacity: 0;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            border-left: 6px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        
+        .option {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .option input {
+            display: none;
+        }
+        
+        .option label {
+            display: block;
+            padding: 14px 8px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .option input:checked + label {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        .option label:hover {
+            border-color: #3498db;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            animation: fadeIn 0.8s ease 1.1s forwards;
+            opacity: 0;
+        }
+        
+        button {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        #prevBtn {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        #nextBtn, #submitBtn {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        #prevBtn:hover {
+            background: #7f8c8d;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        #nextBtn:hover, #submitBtn:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        .results {
+            padding: 40px;
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .student-details {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 5px solid #3498db;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.6s ease 0.3s forwards;
+        }
+        
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .student-details h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .detail-item {
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #7f8c8d;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 17px;
+        }
+        
+        .score-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.9);
+            opacity: 0;
+            animation: scaleIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.5s forwards;
+        }
+        
+        @keyframes scaleIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .score-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 6s infinite linear;
+        }
+        
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .score-card h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .score {
+            font-size: 72px;
+            font-weight: bold;
+            margin: 25px 0;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            animation: bounce 1s ease 0.8s;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-15px);}
+            60% {transform: translateY(-7px);}
+        }
+        
+        .level {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .score-card p {
+            position: relative;
+            z-index: 1;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .category {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transform: translateX(-20px);
+            opacity: 0;
+            animation: slideInRight 0.6s ease forwards;
+        }
+        
+        @keyframes slideInRight {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .category:nth-child(1) { animation-delay: 0.7s; }
+        .category:nth-child(2) { animation-delay: 0.8s; }
+        .category:nth-child(3) { animation-delay: 0.9s; }
+        .category:nth-child(4) { animation-delay: 1.0s; }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .category-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .category-score {
+            font-weight: 600;
+            color: #3498db;
+            font-size: 18px;
+        }
+        
+        .bar-container {
+            height: 14px;
+            background: #ecf0f1;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 7px;
+            transition: width 1.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 16px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        #printBtn {
+            background: #3498db;
+            color: white;
+        }
+        
+        #googleFormBtn {
+            background: #9b59b6;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        #printBtn:hover {
+            background: #2980b9;
+        }
+        
+        #googleFormBtn:hover {
+            background: #8e44ad;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 18px 28px;
+            background: #2ecc71;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Yazdırma için stiller */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .container, .container * {
+                visibility: visible;
+            }
+            .container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .action-buttons, .nav-buttons, .instructions, .student-info, .progress-container {
+                display: none !important;
+            }
+            .header {
+                background: #2c3e50 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+            }
+            .score-card {
+                background: #f0f0f0 !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+            }
+            .student-details, .category {
+                border: 1px solid #000 !important;
+                box-shadow: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .options {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                justify-content: center;
+            }
+            
+            .question {
+                padding: 25px 20px;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+            
+            .option label {
+                padding: 12px 5px;
+                font-size: 13px;
+            }
+            
+            button {
+                padding: 14px 24px;
+                font-size: 15px;
+            }
+            
+            .header h1 {
+                font-size: 26px;
+            }
+            
+            .header p {
+                font-size: 15px;
+            }
+            
+            .score {
+                font-size: 60px;
+            }
+            
+            .level {
+                font-size: 22px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .student-info, .instructions {
+                padding: 25px;
+            }
+            
+            .question-container {
+                padding: 20px;
+            }
+            
+            .nav-buttons {
+                padding: 25px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .nav-buttons button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .results {
+                padding: 25px;
+            }
+            
+            .score-card {
+                padding: 30px;
+            }
+            
+            .score {
+                font-size: 52px;
+            }
+            
+            .level {
+                font-size: 20px;
+            }
+            
+            .action-btn {
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mesleki Beceri ve Yeterlilik Değerlendirme Envanteri</h1>
+            <p>Geleceğiniz için önemli bir adım - Kendinizi daha iyi tanıyın</p>
+        </div>
+        
+        <div class="student-info">
+            <h3>📝 Öğrenci Bilgileri</h3>
+            <div class="info-grid">
+                <div class="info-group">
+                    <label for="studentName">Adınız</label>
+                    <input type="text" id="studentName" placeholder="Adınızı giriniz">
+                </div>
+                <div class="info-group">
+                    <label for="studentSurname">Soyadınız</label>
+                    <input type="text" id="studentSurname" placeholder="Soyadınızı giriniz">
+                </div>
+                <div class="info-group">
+                    <label for="studentClass">Sınıfınız</label>
+                    <input type="text" id="studentClass" placeholder="Sınıfınızı giriniz (Örn: 11/A)">
+                </div>
+                <div class="info-group">
+                    <label for="studentNumber">Okul Numaranız</label>
+                    <input type="text" id="studentNumber" placeholder="Okul numaranızı giriniz">
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 Değerlendirme Talimatları</h3>
+            <ul>
+                <li>Her soruyu dikkatlice okuyun ve size en uygun seçeneği işaretleyin</li>
+                <li>Doğru veya yanlış cevap yoktur - samimi olun</li>
+                <li>5'li ölçek üzerinden değerlendirme yapın (1 = Hiç katılmıyorum, 5 = Tamamen katılıyorum)</li>
+                <li>Tüm soruları cevaplamadan geçemezsiniz</li>
+            </ul>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-text" id="progressText">0/50 Soru Tamamlandı</div>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+        
+        <form id="inventoryForm">
+            <div class="question-container" id="questions">
+                <!-- Sorular JavaScript ile eklenecek -->
+            </div>
+            
+            <div class="nav-buttons">
+                <button type="button" id="prevBtn" onclick="prevQuestion()">
+                    <span>←</span> Önceki Soru
+                </button>
+                <button type="button" id="nextBtn" onclick="nextQuestion()">
+                    Sonraki Soru <span>→</span>
+                </button>
+                <button type="button" id="submitBtn" style="display: none;" onclick="calculateResults()">
+                    <span>✓</span> Değerlendirmeyi Tamamla
+                </button>
+            </div>
+        </form>
+        
+        <div class="results" id="results">
+            <div class="student-details">
+                <h3>Öğrenci Bilgileri</h3>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Adı Soyadı</div>
+                        <div class="detail-value" id="resultName">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Sınıfı</div>
+                        <div class="detail-value" id="resultClass">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Okul Numarası</div>
+                        <div class="detail-value" id="resultNumber">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Değerlendirme Tarihi</div>
+                        <div class="detail-value" id="resultDate">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="score-card">
+                <h2>Değerlendirme Sonucunuz</h2>
+                <div class="score" id="totalScore">0</div>
+                <div class="level" id="levelText">-</div>
+                <p>Toplam Puan (100 üzerinden)</p>
+            </div>
+            
+            <div id="categoryResults">
+                <!-- Kategori sonuçları JavaScript ile eklenecek -->
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn" id="printBtn" onclick="openPrintDialog()">
+                    🖨️ PDF Olarak Kaydet
+                </button>
+                <button class="action-btn" id="googleFormBtn" onclick="openGoogleForm()">
+                    📝 Mesleki Beceri Envanteri Google Formunu Git
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        İşlem başarıyla tamamlandı!
+    </div>
+
+    <script>
+        // Öğrenci bilgilerini saklamak için değişken
+        let studentInfo = {
+            name: '',
+            surname: '',
+            class: '',
+            number: ''
+        };
+
+        // Envanter soruları - 50 madde (%40'ı ters kodlamalı)
+        const questions = [
+            // Teknik Beceriler (15 soru - 6'sı ters kodlamalı)
+            { text: "Yeni bir alet veya makine ile çalışırken, kullanım kılavuzuna ihtiyaç duymadan çalışabilirim.", category: "Teknik Beceriler", reverse: false },
+            { text: "Mesleki terimler ve kavramlar bana genellikle karmaşık ve anlaşılmaz gelir.", category: "Teknik Beceriler", reverse: true },
+            { text: "Atölye çalışmalarında öğrendiklerimi gerçek uygulamalara aktarmakta zorlanırım.", category: "Teknik Beceriler", reverse: true },
+            { text: "Karşılaştığım teknik problemleri çözmek için farklı yöntemler denemekten çekinmem.", category: "Teknik Beceriler", reverse: false },
+            { text: "İş güvenliği kurallarını uygulamak bazen zaman kaybı gibi gelir.", category: "Teknik Beceriler", reverse: true },
+            { text: "Kalite standartlarını anlamak ve uygulamak konusunda kendime güvenirim.", category: "Teknik Beceriler", reverse: false },
+            { text: "Teknolojik gelişmeleri takip etmek ve öğrenmek benim için zorlayıcıdır.", category: "Teknik Beceriler", reverse: true },
+            { text: "Sektördeki yenilikleri merak eder ve araştırırım.", category: "Teknik Beceriler", reverse: false },
+            { text: "Karmaşık talimatları anlamak ve uygulamak benim için kolaydır.", category: "Teknik Beceriler", reverse: false },
+            { text: "Teknik çizimleri okumak ve anlamakta güçlük çekerim.", category: "Teknik Beceriler", reverse: true },
+            { text: "Üretim süreçlerini analiz etmek ve iyileştirmek konusunda yetenekliyim.", category: "Teknik Beceriler", reverse: false },
+            { text: "Ölçüm aletlerini doğru kullanmakta zorlanırım.", category: "Teknik Beceriler", reverse: true },
+            { text: "Makine bakımı ve onarımı konusunda bilgi sahibiyim.", category: "Teknik Beceriler", reverse: false },
+            { text: "Teknik problemler karşısında çözüm üretmekte yetersiz kalırım.", category: "Teknik Beceriler", reverse: true },
+            { text: "Yeni bir ekipmanı kullanmayı hızlıca öğrenebilirim.", category: "Teknik Beceriler", reverse: false },
+
+            // Temel Beceriler (15 soru - 6'sı ters kodlamalı)
+            { text: "Karmaşık problemler karşısında nasıl çözüm üreteceğimi bilemem.", category: "Temel Beceriler", reverse: true },
+            { text: "Düşüncelerimi yazılı ve sözlü olarak ifade etmekte güçlük çekerim.", category: "Temel Beceriler", reverse: true },
+            { text: "Topluluk önünde konuşma yapmak beni endişelendirir.", category: "Temel Beceriler", reverse: true },
+            { text: "Türkçeyi doğru ve etkili kullanma konusunda kendime güvenirim.", category: "Temel Beceriler", reverse: false },
+            { text: "Yabancı dilde temel düzeyde iletişim kurabilirim.", category: "Temel Beceriler", reverse: false },
+            { text: "Bilgisayar programlarını kullanmak benim için zordur.", category: "Temel Beceriler", reverse: true },
+            { text: "Matematiksel hesaplamalar yapmakta zorlanırım.", category: "Temel Beceriler", reverse: true },
+            { text: "Planlama yapmak ve bu plana uymak konusunda başarılıyımdır.", category: "Temel Beceriler", reverse: false },
+            { text: "Yeni bir yazılım veya uygulamayı kullanmayı öğrenmek benim için kolaydır.", category: "Temel Beceriler", reverse: false },
+            { text: "Grafik veya tablo okumakta zorlanırım.", category: "Temel Beceriler", reverse: true },
+            { text: "Araştırma yapmak ve bilgi toplamak konusunda iyiyimdir.", category: "Temel Beceriler", reverse: false },
+            { text: "Mantıksal düşünme becerilerim zayıftır.", category: "Temel Beceriler", reverse: true },
+            { text: "Yaratıcı fikirler üretmekte başarılıyım.", category: "Temel Beceriler", reverse: false },
+            { text: "Karmaşık metinleri anlamakta güçlük çekerim.", category: "Temel Beceriler", reverse: true },
+            { text: "Problem çözme tekniklerini etkili şekilde uygulayabilirim.", category: "Temel Beceriler", reverse: false },
+
+            // Kişisel Yeterlilikler (10 soru - 4'ü ters kodlamalı)
+            { text: "Sorumluluk almaktan genellikle kaçınırım.", category: "Kişisel Yeterlilikler", reverse: true },
+            { text: "Yeni şeyler öğrenmek için zaman ayırmak bana zor gelir.", category: "Kişisel Yeterlilikler", reverse: true },
+            { text: "Zorluklarla karşılaştığımda kolayca pes etme eğilimindeyim.", category: "Kişisel Yeterlilikler", reverse: true },
+            { text: "Eleştirilere karşı açık fikirliyim ve bunları gelişim fırsatı olarak görürüm.", category: "Kişisel Yeterlilikler", reverse: false },
+            { text: "Stresli durumlarda sakin kalmayı başarabilirim.", category: "Kişisel Yeterlilikler", reverse: false },
+            { text: "İşlerimi düzenli ve titiz bir şekilde yaparım.", category: "Kişisel Yeterlilikler", reverse: false },
+            { text: "Başkalarının ihtiyaçlarını anlamak ve onlara yardımcı olmak benim için önemlidir.", category: "Kişisel Yeterlilikler", reverse: false },
+            { text: "Mesleki etik kuralların gerekliliğine inanırım.", category: "Kişisel Yeterlilikler", reverse: false },
+            { text: "Detaylara dikkat etmek benim için zordur.", category: "Kişisel Yeterlilikler", reverse: true },
+            { text: "Zaman yönetimi konusunda kendime güvenirim.", category: "Kişisel Yeterlilikler", reverse: false },
+
+            // Sosyal Beceriler (10 soru - 4'ü ters kodlamalı)
+            { text: "Takım çalışmalarında uyum sağlamakta zorlanırım.", category: "Sosyal Beceriler", reverse: true },
+            { text: "Başkalarının fikirlerini dinlemek ve saygı göstermek konusunda iyiyimdir.", category: "Sosyal Beceriler", reverse: false },
+            { text: "Grup çalışmalarında üzerime düşen görevleri zamanında yerine getiririm.", category: "Sosyal Beceriler", reverse: false },
+            { text: "Anlaşmazlık durumlarında uzlaşmacı bir tutum sergilerim.", category: "Sosyal Beceriler", reverse: false },
+            { text: "Ast-üst ilişkilerinde saygı çerçevesinde hareket ederim.", category: "Sosyal Beceriler", reverse: false },
+            { text: "Gönüllü çalışmalara katılmak ilgimi çekmez.", category: "Sosyal Beceriler", reverse: true },
+            { text: "İş arkadaşlarımla iletişim kurmakta zorlanırım.", category: "Sosyal Beceriler", reverse: true },
+            { text: "Farklı kültürlerden insanlarla çalışmak benim için ilham vericidir.", category: "Sosyal Beceriler", reverse: false },
+            { text: "Topluluk önünde fikirlerimi savunmaktan çekinirim.", category: "Sosyal Beceriler", reverse: true },
+            { text: "Müşteri ilişkileri yönetmek konusunda kendime güvenirim.", category: "Sosyal Beceriler", reverse: false }
+        ];
+
+        let currentQuestion = 0;
+        const answers = new Array(questions.length).fill(0);
+        let questionsLoaded = false;
+
+        // Öğrenci bilgilerini kontrol et
+        function validateStudentInfo() {
+            studentInfo.name = document.getElementById('studentName').value.trim();
+            studentInfo.surname = document.getElementById('studentSurname').value.trim();
+            studentInfo.class = document.getElementById('studentClass').value.trim();
+            studentInfo.number = document.getElementById('studentNumber').value.trim();
+            
+            if (!studentInfo.name || !studentInfo.surname || !studentInfo.class || !studentInfo.number) {
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Soruları yükle
+        function loadQuestions() {
+            // Öğrenci bilgilerini kontrol et
+            if (!validateStudentInfo()) {
+                alert('Lütfen tüm öğrenci bilgilerini eksiksiz doldurunuz!');
+                return;
+            }
+            
+            // Sorular zaten yüklendiyse tekrar yükleme
+            if (questionsLoaded) {
+                return;
+            }
+            
+            const container = document.getElementById('questions');
+            container.innerHTML = '';
+
+            questions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.style.display = index === currentQuestion ? 'block' : 'none';
+                
+                questionDiv.innerHTML = `
+                    <div class="question-text">${index + 1}. ${question.text}</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q${index}_1" name="q${index}" value="1" ${answers[index] === 1 ? 'checked' : ''}>
+                            <label for="q${index}_1">1<br><small>Hiç katılmıyorum</small></label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q${index}_2" name="q${index}" value="2" ${answers[index] === 2 ? 'checked' : ''}>
+                            <label for="q${index}_2">2<br><small>Katılmıyorum</small></label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q${index}_3" name="q${index}" value="3" ${answers[index] === 3 ? 'checked' : ''}>
+                            <label for="q${index}_3">3<br><small>Kararsızım</small></label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q${index}_4" name="q${index}" value="4" ${answers[index] === 4 ? 'checked' : ''}>
+                            <label for="q${index}_4">4<br><small>Katılıyorum</small></label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q${index}_5" name="q${index}" value="5" ${answers[index] === 5 ? 'checked' : ''}>
+                            <label for="q${index}_5">5<br><small>Tamamen katılıyorum</small></label>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+
+            questionsLoaded = true;
+            updateProgress();
+            updateNavigation();
+        }
+
+        // İlerleme çubuğunu güncelle
+        function updateProgress() {
+            const progress = document.getElementById('progress');
+            const progressText = document.getElementById('progressText');
+            const percentage = ((currentQuestion + 1) / questions.length) * 100;
+            progress.style.width = `${percentage}%`;
+            progressText.textContent = `${currentQuestion + 1}/${questions.length} Soru Tamamlandı`;
+        }
+
+        // Navigasyon butonlarını güncelle
+        function updateNavigation() {
+            document.getElementById('prevBtn').style.display = currentQuestion > 0 ? 'flex' : 'none';
+            
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'flex';
+            } else {
+                document.getElementById('nextBtn').style.display = 'flex';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+        }
+
+        // Sonraki soru
+        function nextQuestion() {
+            // İlk soruya geçişte öğrenci bilgilerini kontrol et
+            if (currentQuestion === 0 && !questionsLoaded) {
+                loadQuestions();
+                return;
+            }
+            
+            const selectedOption = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+            if (!selectedOption) {
+                alert('Lütfen bu soruyu cevaplayın!');
+                return;
+            }
+
+            answers[currentQuestion] = parseInt(selectedOption.value);
+            
+            document.querySelectorAll('.question')[currentQuestion].style.display = 'none';
+            currentQuestion++;
+            document.querySelectorAll('.question')[currentQuestion].style.display = 'block';
+            
+            updateProgress();
+            updateNavigation();
+        }
+
+        // Önceki soru
+        function prevQuestion() {
+            document.querySelectorAll('.question')[currentQuestion].style.display = 'none';
+            currentQuestion--;
+            document.querySelectorAll('.question')[currentQuestion].style.display = 'block';
+            
+            updateProgress();
+            updateNavigation();
+        }
+
+        // Tek tip cevap kontrolü yap
+        function checkResponseBias() {
+            let responseCounts = [0, 0, 0, 0, 0];
+            
+            for (let i = 0; i < answers.length; i++) {
+                if (answers[i] > 0) {
+                    responseCounts[answers[i] - 1]++;
+                }
+            }
+            
+            // Eğer bir cevap seçeneği %70'ten fazla kullanılmışsa yanlılık var demektir
+            const totalAnswered = answers.filter(a => a > 0).length;
+            const maxPercentage = Math.max(...responseCounts) / totalAnswered;
+            
+            return maxPercentage > 0.7;
+        }
+
+        // Sonuçları hesapla
+        function calculateResults() {
+            const selectedOption = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+            if (!selectedOption) {
+                alert('Lütfen bu soruyu cevaplayın!');
+                return;
+            }
+
+            answers[currentQuestion] = parseInt(selectedOption.value);
+
+            // Önce yanıt yanlılığını kontrol et
+            const hasBias = checkResponseBias();
+            
+            // Kategori puanlarını hesapla
+            const categories = {
+                "Teknik Beceriler": { score: 0, count: 0 },
+                "Temel Beceriler": { score: 0, count: 0 },
+                "Kişisel Yeterlilikler": { score: 0, count: 0 },
+                "Sosyal Beceriler": { score: 0, count: 0 }
+            };
+
+            let totalScore = 0;
+            let totalMaxScore = questions.length * 5;
+
+            questions.forEach((question, index) => {
+                let score = answers[index];
+                if (question.reverse) {
+                    score = 6 - score; // Ters kodlama: 1->5, 2->4, 3->3, 4->2, 5->1
+                }
+                
+                categories[question.category].score += score;
+                categories[question.category].count++;
+                totalScore += score;
+            });
+
+            // Yanıt yanlılığı varsa puanı maksimum 40'a düşür
+            let adjustedScore = totalScore;
+            if (hasBias) {
+                adjustedScore = Math.min(adjustedScore, 40);
+            }
+            
+            // 100 üzerinden puan hesapla
+            const scoreOutOf100 = Math.round((adjustedScore / totalMaxScore) * 100);
+            
+            // Seviye belirle
+            let level = "";
+            
+            if (scoreOutOf100 >= 0 && scoreOutOf100 <= 30) {
+                level = "Mesleki Beceri Yeterliliği: Çok Düşük Seviyede";
+            } else if (scoreOutOf100 >= 31 && scoreOutOf100 <= 50) {
+                level = "Mesleki Beceri Yeterliliği: Düşük Seviyede";
+            } else if (scoreOutOf100 >= 51 && scoreOutOf100 <= 70) {
+                level = "Mesleki Beceri Yeterliliği: Orta Seviyede";
+            } else if (scoreOutOf100 >= 71 && scoreOutOf100 <= 84) {
+                level = "Mesleki Beceri Yeterliliği: Yüksek Seviyede";
+            } else if (scoreOutOf100 >= 85 && scoreOutOf100 <= 100) {
+                level = "Mesleki Beceri Yeterliliği: Çok Yüksek Seviyede";
+            }
+
+            // Sonuçları göster
+            document.getElementById('totalScore').textContent = scoreOutOf100;
+            document.getElementById('levelText').textContent = level;
+            
+            // Öğrenci bilgilerini sonuçlara ekle
+            document.getElementById('resultName').textContent = `${studentInfo.name} ${studentInfo.surname}`;
+            document.getElementById('resultClass').textContent = studentInfo.class;
+            document.getElementById('resultNumber').textContent = studentInfo.number;
+            document.getElementById('resultDate').textContent = new Date().toLocaleDateString('tr-TR');
+            
+            const categoryResults = document.getElementById('categoryResults');
+            categoryResults.innerHTML = '<h3>Kategori Bazında Değerlendirme</h3>';
+
+            for (const [category, data] of Object.entries(categories)) {
+                const maxScore = data.count * 5;
+                const percentage = (data.score / maxScore) * 100;
+                
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category';
+                categoryDiv.innerHTML = `
+                    <div class="category-header">
+                        <span class="category-name">${category}</span>
+                        <span class="category-score">${data.score}/${maxScore}</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar" style="width: ${percentage}%"></div>
+                    </div>
+                `;
+                
+                categoryResults.appendChild(categoryDiv);
+            }
+
+            // Yanıt yanlılığı uyarısı
+            if (hasBias) {
+                const biasWarning = document.createElement('div');
+                biasWarning.className = 'category';
+                biasWarning.style.borderLeft = '6px solid #e74c3c';
+                biasWarning.innerHTML = `
+                    <div class="category-header">
+                        <span class="category-name">⚠️ Değerlendirme Notu</span>
+                    </div>
+                    <p>Verdiğiniz yanıtlarda tek tip cevap verme eğilimi tespit edildiği için puanınız maksimum 40 ile sınırlandırılmıştır. Lütfen soruları daha dikkatli cevaplayınız.</p>
+                `;
+                categoryResults.appendChild(biasWarning);
+            }
+
+            // Formu gizle, sonuçları göster
+            document.querySelector('.question-container').style.display = 'none';
+            document.querySelector('.nav-buttons').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.instructions').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+        }
+
+        // Yazdırma penceresini aç
+        function openPrintDialog() {
+            window.print();
+        }
+
+        // Google Form'u aç
+        function openGoogleForm() {
+            window.open('https://forms.gle/dvSkoKY7hu1F4sSA8', '_blank');
+            showNotification('Google Form sayfası açıldı!');
+        }
+
+        // Bildirim göster
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Sayfa yüklendiğinde ilk soruya geç
+        document.addEventListener('DOMContentLoaded', function() {
+            // İlk soruyu yükle (öğrenci bilgileri kontrolü yapılmadan)
+            const container = document.getElementById('questions');
+            container.innerHTML = `
+                <div class="question" style="display: block;">
+                    <div class="question-text">Değerlendirmeye başlamak için "Sonraki Soru" butonuna tıklayınız.</div>
+                </div>
+            `;
+            
+            updateProgress();
+            updateNavigation();
+        });
+    </script>
+</body>
+</html>
